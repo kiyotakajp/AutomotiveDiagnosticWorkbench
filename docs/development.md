@@ -1,21 +1,23 @@
-# Сборка и тесты
+# ビルドとテスト
 
-Настольная версия рассчитана на Windows x64. Проверенный комплект — CMake 3.25 или новее, Ninja, Qt 6.12.0 с Widgets и LinguistTools и MinGW-w64 15.1.0 x64 из того же комплекта Qt. Убедитесь, что CMake и Ninja доступны в PowerShell.
+**日本語** · [English](en/development.md) · [Русский](ru/development.md)
 
-## Настольное приложение
+デスクトップ版の対象は Windows x64 です。検証には CMake 3.25 以上、Ninja、Qt 6.12.0（Widgets と LinguistTools）、同じ Qt キットの MinGW-w64 15.1.0 x64 を使っています。PowerShell から CMake と Ninja を実行できるようにしてください。
 
-При стандартной установке Qt в `C:\Qt` выполните команды из корня проекта. Первая собирает Debug и выполняет зарегистрированные тесты. Вторая делает то же для Release и затем открывает приложение. Для нативных проверок клавиатуры нужен активный рабочий стол Windows.
+## デスクトップアプリケーション
+
+Qt を標準の `C:\Qt` にインストールした場合は、リポジトリ直下で次のコマンドを実行します。1 行目は Debug 版をビルドし、登録済みのテストを実行します。2 行目は Release 版で同じ処理を行い、アプリを起動します。キーボード操作のネイティブテストにはアクティブな Windows デスクトップが必要です。
 
 ```powershell
 .\scripts\build.ps1 -Configuration Debug
 .\scripts\build.ps1 -Configuration Release -Run
 ```
 
-Для другого каталога установки передайте скрипту параметры `-QtRoot` и `-MingwRoot`. Собранное приложение находится в `build/release/bin/adw.exe`.
+別の場所にインストールした場合は、`-QtRoot` と `-MingwRoot` でパスを指定します。Release 版の実行ファイルは `build/release/bin/adw.exe` です。
 
-## Библиотеки и тесты без Qt
+## Qt を使わずにライブラリをテストする
 
-При доступном C++20-компиляторе и Ninja этот набор можно собрать отдельно. Команды запускаются из корня проекта.
+C++20 コンパイラーと Ninja が利用できる環境で、リポジトリ直下から実行します。
 
 ```powershell
 cmake -S . -B build/portable -G Ninja -DADW_BUILD_DESKTOP=OFF -DCMAKE_BUILD_TYPE=Release
@@ -23,6 +25,6 @@ cmake --build build/portable --parallel 4
 ctest --test-dir build/portable -j 1 --output-on-failure
 ```
 
-Учебные записи и DBC для основного набора лежат в [samples](../samples/README.md). Приёмочные сценарии с внешними автомобильными файлами регистрируются отдельно при наличии соответствующих входов.
+標準のテストで使用するログと DBC は[サンプル一覧](../samples/README.md)にあります。実車ログを使う受け入れテストは、対応する外部ファイルを指定したときに別途登録されます。
 
-[К описанию проекта](../README.md)
+[プロジェクトの概要](../README.md)
