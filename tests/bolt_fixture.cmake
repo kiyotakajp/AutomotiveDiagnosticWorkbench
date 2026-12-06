@@ -1,0 +1,26 @@
+function(adw_check_bolt_file label path expected)
+    if(NOT EXISTS "${path}")
+        message(FATAL_ERROR "Bolt ${label}: missing file: ${path}")
+    endif()
+    if(IS_DIRECTORY "${path}")
+        message(FATAL_ERROR "Bolt ${label}: invalid fixture (expected a file): ${path}")
+    endif()
+    file(SHA256 "${path}" actual)
+    if(NOT actual STREQUAL expected)
+        message(FATAL_ERROR "Bolt ${label}: checksum mismatch: ${path}\nExpected ${expected}\nActual   ${actual}")
+    endif()
+endfunction()
+
+function(adw_check_bolt_fixture profile capture)
+    adw_check_bolt_file("GM DBC" "${profile}"
+        "7087641652d31d98c5b97a34fb0910fe23bb9294353a42be069daf8d61d62c30")
+    adw_check_bolt_file("CAN log" "${capture}"
+        "591d91db0322fc66946b52b1d9e2d0b44f8f894cf3d5dafc1e1801a8d6b9dcaa")
+endfunction()
+
+if("${CMAKE_SCRIPT_MODE_FILE}" STREQUAL "${CMAKE_CURRENT_LIST_FILE}")
+    if(NOT CMAKE_ARGC EQUAL 6 OR NOT CMAKE_ARGV3 STREQUAL "--")
+        message(FATAL_ERROR "Usage: cmake -P bolt_fixture.cmake -- PROFILE CAPTURE")
+    endif()
+    adw_check_bolt_fixture("${CMAKE_ARGV4}" "${CMAKE_ARGV5}")
+endif()

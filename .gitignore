@@ -1,0 +1,10 @@
+/build/
+/CMakeUserPresets.json
+/.vs/
+/.vscode/
+/.idea/
+*.user
+*.log
+
+# Local capture and analysis data may contain vehicle identifiers.
+/local-data/

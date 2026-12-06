@@ -1,0 +1,6 @@
+#pragma once
+
+namespace adw::test {
+inline constexpr auto bolt_cmake = u8R"adw(@CMAKE_COMMAND@)adw";
+inline constexpr auto bolt_check_script = u8R"adw(@CMAKE_CURRENT_SOURCE_DIR@/bolt_fixture.cmake)adw";
+}

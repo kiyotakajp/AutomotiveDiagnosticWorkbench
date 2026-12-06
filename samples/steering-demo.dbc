@@ -1,0 +1,11 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: Demo
+
+BO_ 801 DemoMotion: 4 Demo
+ SG_ SteeringAngle : 0|16@1- (0.1,0) [-3276.8|3276.7] "deg" Demo
+ SG_ VehicleSpeed : 16|16@1+ (0.1,0) [0|6553.5] "km/h" Demo

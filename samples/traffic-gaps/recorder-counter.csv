@@ -1,0 +1,3 @@
+time_ns,interface,rx_dropped_total
+55000000,can0,0
+65000000,can0,2
